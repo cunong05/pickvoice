@@ -1,0 +1,1 @@
+{"$schema":"node_modules/wrangler/config-schema.json","compatibility_date":"2025-04-01","durable_objects":{"bindings":[{"class_name":"PickVoiceRoom","name":"PICKVOICE"}]},"main":"src/worker.js","migrations":[{"new_sqlite_classes":["PickVoiceRoom"],"tag":"v1"}],"name":"pickvoice","observability":{"enabled":true},"vars":{"MAX_CALL_SECONDS":"180"},"workers_dev":true}

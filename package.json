@@ -1,0 +1,1 @@
+{"devDependencies":{"wrangler":"^4.0.0"},"name":"pickvoice","private":true,"scripts":{"deploy":"wrangler deploy","dev":"wrangler dev","test:worker":"node --test tests-js/*.test.mjs"},"type":"module","version":"1.0.0"}
