@@ -56,8 +56,17 @@ python3 server.py            # listens on PORT, default 8080
 python3 -m unittest discover -s tests -v
 ```
 
-Twilio needs public HTTPS and WSS URLs. Expose the port with any TLS tunnel,
-for example a free Cloudflare quick tunnel:
+For a stable public URL, deploy the included Render Blueprint (free web
+service, no credit card, WebSockets supported):
+https://render.com/deploy?repo=https://github.com/cunong05/pickvoice
+Free services spin down after 15 minutes without traffic and take about a
+minute to wake, longer than a Twilio voice webhook waits, so ping `/health`
+every 10 minutes to keep it awake (750 free instance hours a month covers
+one always-on service). Then point the number webhook at
+`https://<your-service>.onrender.com/twiml`.
+
+Or expose the port with any TLS tunnel, for example a free Cloudflare quick
+tunnel (note the URL changes on every restart):
 
 ```bash
 cloudflared tunnel --url http://localhost:8080
